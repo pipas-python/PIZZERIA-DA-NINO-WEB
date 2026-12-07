@@ -1,0 +1,199 @@
+.commerceShell {
+  --canvas-bg: #f4f4f4;
+  --canvas-ink: #1d1d1b;
+  --canvas-ink-muted: rgba(29, 29, 27, 0.76);
+  --canvas-surface: rgba(29, 29, 27, 0.05);
+  --canvas-surface-strong: rgba(29, 29, 27, 0.1);
+  --canvas-border: rgba(29, 29, 27, 0.16);
+  --canvas-btn-bg: #e41f13;
+  --canvas-btn-ink: #ffffff;
+  --canvas-accent: #e41f13;
+
+  min-height: calc(100dvh - 20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  overflow-x: clip;
+  background-color: #f4f4f4;
+  color: #1d1d1b;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  min-width: 0;
+  background: rgba(244, 244, 244, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(29, 29, 27, 0.14);
+}
+
+.headerInner {
+  min-width: 0;
+  min-height: 70px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-block: 0.6rem;
+}
+
+.brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logoSvg {
+  width: 96px;
+  height: auto;
+  color: #e41f13;
+}
+
+.navGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.navPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(29, 29, 27, 0.16);
+  background: #ffffff;
+  color: #1d1d1b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: border-color 150ms, background-color 150ms, color 150ms;
+}
+
+.navPill:hover {
+  border-color: #e41f13;
+}
+
+.navPillAccent {
+  background: #e41f13;
+  border-color: #e41f13;
+  color: #ffffff;
+}
+
+.langSwitcher {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(29, 29, 27, 0.18);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.langBtn {
+  min-width: 32px;
+  min-height: 34px;
+  padding: 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(29, 29, 27, 0.74);
+}
+
+.langBtnActive {
+  background: #1d1d1b;
+  color: #ffffff;
+}
+
+.main {
+  padding-block: clamp(2rem, 4.5vw, 3.75rem);
+  min-width: 0;
+}
+
+.footer {
+  border-top: 10px solid #e41f13;
+  background: #ffffff;
+  padding-block: 1.5rem;
+  font-size: 0.84rem;
+  min-width: 0;
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+}
+
+.footerLinks a:hover {
+  color: #e41f13;
+}
+
+@media print {
+  .header,
+  .footer {
+    display: none !important;
+  }
+
+  .commerceShell {
+    background: #ffffff;
+  }
+
+  .main {
+    padding-block: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .headerInner {
+    min-height: 58px;
+    gap: 0.45rem 0.6rem;
+    padding-block: 0.45rem;
+  }
+
+  .logoSvg {
+    width: 76px;
+  }
+
+  .navGroup {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    gap: 0.35rem;
+  }
+
+  .navGroup::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navPill {
+    padding: 0.3rem 0.68rem;
+    font-size: 0.76rem;
+  }
+
+  .langBtn {
+    min-width: 29px;
+    padding: 0 0.38rem;
+  }
+
+  .navPill,
+  .langSwitcher {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}

@@ -2,18 +2,16 @@
 
 import { useMemo, useState } from "react";
 import {
-  DANINO_FULL_MENU,
-  DANINO_SPECIAL_ITEM,
-  resolveItemName,
-  type DaNinoMenuItem,
-  type MenuCategoryId,
-  type MenuSubCategoryId,
-} from "@/config/menu";
-import {
   DaNinoSpecialFrame,
   DietaryIcon,
   type DietaryTag,
 } from "@/components/icons/DaNinoBrandIcons";
+import {
+  DANINO_FULL_MENU,
+  type DaNinoMenuItem,
+  type MenuCategoryId,
+  type MenuSubCategoryId,
+} from "@/config/menu";
 import { DICTIONARIES, useLocale } from "@/lib/i18n";
 import styles from "./InteractiveMenuSection.module.css";
 
@@ -27,10 +25,23 @@ const CATEGORY_ORDER: MenuCategoryId[] = [
   "bibite_caffe",
 ];
 
+function resolveLocalized(
+  value: string | Record<"de" | "it" | "fr" | "en", string>,
+  locale: "de" | "it" | "fr" | "en",
+): string {
+  if (typeof value === "string") return value;
+  return value[locale] || value.de;
+}
+
 export function InteractiveMenuSection() {
   const [locale] = useLocale();
   const dict = DICTIONARIES[locale];
   const tMenu = dict.menuSection;
+
+  const specialItem = useMemo(
+    () => DANINO_FULL_MENU.find((item) => item.isSpecial) ?? null,
+    [],
+  );
 
   const [activeCategory, setActiveCategory] = useState<MenuCategoryId>("pizze");
   const [dietaryFilter, setDietaryFilter] = useState<DietaryFilter>("all");
@@ -92,25 +103,31 @@ export function InteractiveMenuSection() {
         </header>
 
         {/* ── Official Da Nino Pizza-Special Frame ── */}
-        <div className={styles.specialShowcase}>
-          <div className={styles.specialFrameWrap}>
-            <DaNinoSpecialFrame className={styles.specialSvgFrame} />
-            <div className={styles.specialInner}>
-              <span className={styles.specialKicker}>{tMenu.specialHeading}</span>
-              <h3 className={styles.specialName}>
-                <span>{resolveItemName(DANINO_SPECIAL_ITEM, locale)}</span>
-                {DANINO_SPECIAL_ITEM.dietary && (
-                  <DietaryIcon
-                    tag={DANINO_SPECIAL_ITEM.dietary}
-                    className={styles.specialDietaryIcon}
-                  />
-                )}
-              </h3>
-              <p className={styles.specialDesc}>{DANINO_SPECIAL_ITEM.description[locale]}</p>
-              <span className={styles.specialPrice}>CHF 19.00</span>
+        {specialItem && specialItem.prices[0] && (
+          <div className={styles.specialShowcase}>
+            <div className={styles.specialFrameWrap}>
+              <DaNinoSpecialFrame className={styles.specialSvgFrame} />
+              <div className={styles.specialInner}>
+                <span className={styles.specialKicker}>{tMenu.specialHeading}</span>
+                <h3 className={styles.specialName}>
+                  <span>{resolveLocalized(specialItem.name, locale)}</span>
+                  {specialItem.dietary && (
+                    <DietaryIcon
+                      tag={specialItem.dietary}
+                      className={styles.specialDietaryIcon}
+                    />
+                  )}
+                </h3>
+                <p className={styles.specialDesc}>
+                  {specialItem.description[locale] || specialItem.description.de}
+                </p>
+                <div className={styles.specialActions}>
+                  <span className={styles.specialPrice}>CHF {specialItem.prices[0].displayPrice}</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* ── Fully Localized Category & Dietary Controls ── */}
         <div className={styles.controlsBar}>
@@ -181,7 +198,8 @@ export function InteractiveMenuSection() {
 
             <div className={styles.menuGrid}>
               {items.map((item) => {
-                const itemName = resolveItemName(item, locale);
+                const itemName = resolveLocalized(item.name, locale);
+                const itemDesc = item.description[locale] || item.description.de;
                 const multiPrice = item.prices.length > 1;
                 return (
                   <article
@@ -198,28 +216,22 @@ export function InteractiveMenuSection() {
                           />
                         )}
                       </h4>
-                      {item.description[locale] && (
-                        <p className={styles.menuItemDesc}>{item.description[locale]}</p>
-                      )}
+                      {itemDesc && <p className={styles.menuItemDesc}>{itemDesc}</p>}
                     </div>
 
                     <div className={styles.menuItemPrices}>
-                      {item.prices.map((priceOpt) => {
-                        const optKey = `${item.id}::${priceOpt.size ?? ""}`;
-                        return (
-                          <div key={optKey} className={styles.priceRow}>
-                            {priceOpt.size && (
-                              <span className={styles.priceSize}>
-                                {tMenu.sizes[priceOpt.size]}
-                              </span>
-                            )}
-                            <span className={styles.priceValue}>
-                              <span className={styles.priceCurrency}>CHF</span>{" "}
-                              {priceOpt.displayPrice}
+                      {item.prices.map((priceOpt, idx) => (
+                        <div key={`${item.id}-${priceOpt.size ?? idx}`} className={styles.priceRow}>
+                          {priceOpt.size && (
+                            <span className={styles.priceSize}>
+                              {tMenu.sizes[priceOpt.size] ?? priceOpt.size}
                             </span>
-                          </div>
-                        );
-                      })}
+                          )}
+                          <span className={styles.priceValue}>
+                            <span className={styles.priceCurrency}>CHF</span> {priceOpt.displayPrice}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </article>
                 );

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,32 +10,90 @@ import styles from "./LocationSection.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const PEAK_HEIGHTS = [8, 12, 18, 34, 78, 64, 26, 38, 88, 96, 68, 32];
+const MAP_CONSENT_KEY = "danino_gmaps_consent_v1";
+
+// Mon–Sat 11:30–14:30 & 17:30–22:30, Sunday closed (Europe/Zurich)
+const SHIFTS: Array<[number, number]> = [
+  [11 * 60 + 30, 14 * 60 + 30],
+  [17 * 60 + 30, 22 * 60 + 30],
+];
+
+const LIVE_STATUS_TEXT = {
+  de: { closed: "Geschlossen", closes: "Schliesst um", opens: "Öffnet um", tomorrow: "Öffnet morgen um 11:30 Uhr", monday: "Öffnet Montag um 11:30 Uhr" },
+  it: { closed: "Chiuso", closes: "Chiude alle", opens: "Apre alle", tomorrow: "Apre domani alle 11:30", monday: "Apre lunedì alle 11:30" },
+  fr: { closed: "Fermé", closes: "Ferme à", opens: "Ouvre à", tomorrow: "Ouvre demain à 11:30", monday: "Ouvre lundi à 11:30" },
+  en: { closed: "Closed", closes: "Closes at", opens: "Opens at", tomorrow: "Opens tomorrow at 11:30", monday: "Opens Monday at 11:30" },
+} as const;
+
+function fmt(min: number) {
+  return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+}
+
+function getZurichOpenState(now: Date): { open: boolean; detail: "closes" | "opens" | "tomorrow" | "monday"; time?: string } {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Zurich",
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(now);
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+  const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
+  const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
+  const minutes = hour * 60 + minute;
+  const isSunday = weekday === "Sun";
+  if (!isSunday) {
+    for (const [start, end] of SHIFTS) {
+      if (minutes >= start && minutes < end) return { open: true, detail: "closes", time: fmt(end) };
+    }
+    const next = SHIFTS.find(([start]) => minutes < start);
+    if (next) return { open: false, detail: "opens", time: fmt(next[0]) };
+    return { open: false, detail: weekday === "Sat" ? "monday" : "tomorrow" };
+  }
+  return { open: false, detail: "monday" };
+}
 
 export function LocationSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [locale] = useLocale();
-  const t = DICTIONARIES[locale].locationSection;
+  const dict = DICTIONARIES[locale];
+  const t = dict.locationSection;
+  const tMapConsent = dict.mapConsent;
   const [mapTouchActive, setMapTouchActive] = useState(false);
-  const [mapMounted, setMapMounted] = useState(false);
+  const [mapConsented, setMapConsented] = useState(false);
+  const [openState, setOpenState] = useState<ReturnType<typeof getZurichOpenState> | null>(null);
+
+  useEffect(() => {
+    const update = () => setOpenState(getZurichOpenState(new Date()));
+    update();
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  const live = LIVE_STATUS_TEXT[locale];
 
   const satelliteEmbedUrl = `https://www.google.com/maps/embed?origin=mfe&pb=!1m4!2m1!1sPizzeria+da+Nino,+Belpstrasse+65,+3007+Bern!5e1!6i18!3m1!1s${locale}!5m1!1s${locale}`;
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || mapMounted) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setMapMounted(true);
-          observer.disconnect();
+    const timer = window.setTimeout(() => {
+      try {
+        if (window.sessionStorage.getItem(MAP_CONSENT_KEY) === "1") {
+          setMapConsented(true);
         }
-      },
-      { rootMargin: "500px 0px" },
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, [mapMounted]);
+      } catch {
+        // ignore storage restrictions
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  function handleConsentMap() {
+    setMapConsented(true);
+    try {
+      window.sessionStorage.setItem(MAP_CONSENT_KEY, "1");
+    } catch {
+      // ignore storage restrictions
+    }
+  }
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -84,10 +143,26 @@ export function LocationSection() {
           </h2>
 
           <div data-loc-reveal className={styles.statusRow}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            <strong className={styles.statusOpen}>{t.statusOpen}</strong>
+            <span
+              className={styles.statusDot}
+              aria-hidden="true"
+              style={openState && !openState.open ? { background: "#ef4444", boxShadow: "0 0 10px rgba(239, 68, 68, 0.7)" } : undefined}
+            />
+            <strong className={styles.statusOpen} role="status">
+              {openState && !openState.open ? live.closed : t.statusOpen}
+            </strong>
             <span className={styles.statusSep}>·</span>
-            <span className={styles.statusCloses}>{t.closesAt}</span>
+            <span className={styles.statusCloses}>
+              {!openState
+                ? t.closesAt
+                : openState.detail === "closes"
+                  ? `${live.closes} ${openState.time}`
+                  : openState.detail === "opens"
+                    ? `${live.opens} ${openState.time}`
+                    : openState.detail === "tomorrow"
+                      ? live.tomorrow
+                      : live.monday}
+            </span>
           </div>
 
           <ul data-loc-reveal className={styles.servicesRow} aria-label={t.servicesAria}>
@@ -148,40 +223,61 @@ export function LocationSection() {
             <div className={styles.mapViewport}>
               <span className={styles.satelliteBadge}>{t.mapSatelliteBadge}</span>
 
-              {mapMounted && (
-                <iframe
-                  key={locale}
-                  id="danino-satellite-map"
-                  src={satelliteEmbedUrl}
-                  title={t.mapIframeTitle}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className={`${styles.mapIframe} ${
-                    mapTouchActive ? styles.mapIframeTouchUnlocked : ""
-                  }`}
-                />
-              )}
+              {mapConsented ? (
+                <>
+                  <iframe
+                    key={locale}
+                    id="danino-satellite-map"
+                    src={satelliteEmbedUrl}
+                    title={t.mapIframeTitle}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                    className={`${styles.mapIframe} ${
+                      mapTouchActive ? styles.mapIframeTouchUnlocked : ""
+                    }`}
+                  />
 
-              {/* Mobile touch scroll guard: prevents getting stuck inside the map while scrolling vertically */}
-              {!mapTouchActive ? (
-                <button
-                  id="map-touch-unlock-btn"
-                  type="button"
-                  className={styles.mobileMapShield}
-                  onClick={() => setMapTouchActive(true)}
-                >
-                  <span className={styles.mobileMapPill}>{t.mapUnlockTouch}</span>
-                </button>
+                  {/* Mobile touch scroll guard: prevents getting stuck inside the map while scrolling vertically */}
+                  {!mapTouchActive ? (
+                    <button
+                      id="map-touch-unlock-btn"
+                      type="button"
+                      className={styles.mobileMapShield}
+                      onClick={() => setMapTouchActive(true)}
+                    >
+                      <span className={styles.mobileMapPill}>{t.mapUnlockTouch}</span>
+                    </button>
+                  ) : (
+                    <button
+                      id="map-touch-lock-btn"
+                      type="button"
+                      className={styles.mobileMapLockBtn}
+                      onClick={() => setMapTouchActive(false)}
+                    >
+                      {t.mapLockTouch} <span aria-hidden="true">✕</span>
+                    </button>
+                  )}
+                </>
               ) : (
-                <button
-                  id="map-touch-lock-btn"
-                  type="button"
-                  className={styles.mobileMapLockBtn}
-                  onClick={() => setMapTouchActive(false)}
-                >
-                  {t.mapLockTouch} ✕
-                </button>
+                <div className={styles.mapConsentOverlay}>
+                  <span className={styles.consentBadge}>{tMapConsent.badge}</span>
+                  <strong className={styles.consentTitle}>{tMapConsent.title}</strong>
+                  <p className={styles.consentBody}>{tMapConsent.body}</p>
+                  <div className={styles.consentActions}>
+                    <button
+                      id="map-consent-accept-btn"
+                      type="button"
+                      className={styles.consentAcceptBtn}
+                      onClick={handleConsentMap}
+                    >
+                      {tMapConsent.acceptBtn}
+                    </button>
+                    <Link href="/datenschutz" className={styles.consentPrivacyLink}>
+                      {tMapConsent.privacyLink}
+                    </Link>
+                  </div>
+                </div>
               )}
             </div>
 

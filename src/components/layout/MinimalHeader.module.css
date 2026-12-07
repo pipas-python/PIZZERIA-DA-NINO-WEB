@@ -7,8 +7,20 @@
   height: var(--header-h);
   display: flex;
   align-items: center;
+  animation: headerDropIn 720ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
   transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out),
     backdrop-filter 240ms var(--ease-out);
+}
+
+@keyframes headerDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .headerOpening {
@@ -149,8 +161,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 31px;
-  min-height: 34px;
+  min-width: 33px;
+  min-height: 36px;
   padding: 0 0.34rem;
   border-radius: var(--radius-full);
   font-family: "Catalog", sans-serif;
@@ -197,7 +209,7 @@
   white-space: nowrap;
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 960px) {
   .cta {
     display: inline-flex;
   }
@@ -295,7 +307,7 @@
 .mobileNav {
   display: grid;
   gap: 0.45rem;
-  padding-block: 1rem 1.35rem;
+  padding-block: 1rem calc(1.35rem + env(safe-area-inset-bottom));
 }
 
 .mobileLink {
@@ -343,5 +355,11 @@
   .menuBtn,
   .mobileDrawer {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header {
+    animation: none;
   }
 }

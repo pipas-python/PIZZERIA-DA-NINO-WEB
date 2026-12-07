@@ -6,6 +6,14 @@ import type { PizzaLayerSpec } from "@/config/products";
 
 export type Locale = "de" | "it" | "fr" | "en";
 
+export interface MapConsentDictionary {
+  badge: string;
+  title: string;
+  body: string;
+  acceptBtn: string;
+  privacyLink: string;
+}
+
 const LOCALE_EVENT = "danino:locale-change";
 const STORAGE_KEY = "danino_locale";
 const DEFAULT_LOCALE: Locale = "de";
@@ -85,7 +93,13 @@ export function useLocale(): [Locale, (next: Locale) => void] {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = DICTIONARIES[locale].pageTitle;
+    if (window.location.pathname === "/") {
+      document.title = DICTIONARIES[locale].pageTitle;
+    }
+    const skip = document.getElementById("skip-to-main");
+    if (skip) {
+      skip.textContent = DICTIONARIES[locale].skipToMain;
+    }
   }, [locale]);
 
   const updateLocale = useCallback((next: Locale) => {
@@ -198,6 +212,8 @@ export interface UiDictionary {
     privacyLabel: string;
     imprintLabel: string;
   };
+  mapConsent: MapConsentDictionary;
+  backToHome: string;
 }
 
 export const DICTIONARIES: Record<Locale, UiDictionary> = {
@@ -305,8 +321,8 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       priceValue: "Fr. 20–30",
       priceReported: "Von 149 Gästen gemeldet",
       hoursLabel: "Öffnungszeiten",
-      hoursDays: "Montag – Freitag",
-      hoursTime: "11:30 – 22:30 Uhr",
+      hoursDays: "Montag – Samstag (Sonntag geschlossen)",
+      hoursTime: "11:30 – 14:30 · 17:30 – 22:30",
       peakTitle: "Stosszeiten · Donnerstag",
       peakLive: "Weniger besucht als gewöhnlich",
       peakTicks: ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
@@ -356,6 +372,14 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       privacyLabel: "Datenschutz",
       imprintLabel: "Impressum",
     },
+    mapConsent: {
+      badge: "DATENSCHUTZ · nDSG",
+      title: "Google Maps Satellitenkarte laden?",
+      body: "Zum Schutz Ihrer Privatsphäre wird die interaktive Karte erst nach Ihrer Einwilligung von Google geladen.",
+      acceptBtn: "Karte jetzt laden",
+      privacyLink: "Datenschutzerklärung",
+    },
+    backToHome: "Zur Startseite",
   },
 
   it: {
@@ -462,8 +486,8 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       priceValue: "Fr. 20–30",
       priceReported: "Segnalato da 149 ospiti",
       hoursLabel: "Orari di apertura",
-      hoursDays: "Lunedì – Venerdì",
-      hoursTime: "11:30 – 22:30",
+      hoursDays: "Lunedì – Sabato (domenica chiuso)",
+      hoursTime: "11:30 – 14:30 · 17:30 – 22:30",
       peakTitle: "Orari di punta · Giovedì",
       peakLive: "Meno affollato del solito",
       peakTicks: ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
@@ -513,6 +537,14 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       privacyLabel: "Privacy",
       imprintLabel: "Note legali",
     },
+    mapConsent: {
+      badge: "PRIVACY · LPD (nDSG)",
+      title: "Caricare la mappa satellitare di Google Maps?",
+      body: "Per tutelare la tua privacy, la mappa interattiva viene caricata da Google solo dopo il tuo consenso.",
+      acceptBtn: "Carica mappa ora",
+      privacyLink: "Informativa sulla privacy",
+    },
+    backToHome: "Torna alla home",
   },
 
   fr: {
@@ -619,8 +651,8 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       priceValue: "Fr. 20–30",
       priceReported: "Signalé par 149 clients",
       hoursLabel: "Horaires d’ouverture",
-      hoursDays: "Lundi – Vendredi",
-      hoursTime: "11:30 – 22:30",
+      hoursDays: "Lundi – Samedi (dimanche fermé)",
+      hoursTime: "11:30 – 14:30 · 17:30 – 22:30",
       peakTitle: "Heures d’affluence · Jeudi",
       peakLive: "Moins fréquenté qu’à l’accoutumée",
       peakTicks: ["06h", "09h", "12h", "15h", "18h", "21h"],
@@ -670,6 +702,14 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       privacyLabel: "Confidentialité",
       imprintLabel: "Mentions légales",
     },
+    mapConsent: {
+      badge: "CONFIDENTIALITÉ · nLPD",
+      title: "Charger la carte satellite Google Maps ?",
+      body: "Pour protéger votre vie privée, la carte interactive n'est chargée depuis Google qu'après votre consentement.",
+      acceptBtn: "Charger la carte",
+      privacyLink: "Politique de confidentialité",
+    },
+    backToHome: "Retour à l'accueil",
   },
 
   en: {
@@ -776,8 +816,8 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       priceValue: "CHF 20–30",
       priceReported: "Reported by 149 guests",
       hoursLabel: "Opening hours",
-      hoursDays: "Monday – Friday",
-      hoursTime: "11:30 AM – 10:30 PM",
+      hoursDays: "Monday – Saturday (closed Sunday)",
+      hoursTime: "11:30 AM – 2:30 PM · 5:30 PM – 10:30 PM",
       peakTitle: "Popular times · Thursday",
       peakLive: "Less busy than usual",
       peakTicks: ["6 AM", "9 AM", "12 PM", "3 PM", "6 PM", "9 PM"],
@@ -827,5 +867,13 @@ export const DICTIONARIES: Record<Locale, UiDictionary> = {
       privacyLabel: "Privacy Policy",
       imprintLabel: "Legal Notice",
     },
+    mapConsent: {
+      badge: "PRIVACY · SWISS FADP",
+      title: "Load interactive Google Maps satellite view?",
+      body: "To protect your privacy, the interactive map is only loaded from Google after your explicit consent.",
+      acceptBtn: "Load map now",
+      privacyLink: "Privacy Policy",
+    },
+    backToHome: "Back to home",
   },
 };

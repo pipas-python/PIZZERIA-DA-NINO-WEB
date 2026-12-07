@@ -85,6 +85,10 @@ export function ScrollOrchestrator({ children }: { children: React.ReactNode }) 
     const root = document.documentElement;
 
     const ctx = gsap.context(() => {
+      if (prefersReducedMotion) {
+        gsap.set(root, PALETTES.dark);
+        return;
+      }
       gsap.set(root, PALETTES.red);
 
       const sections = gsap.utils.toArray<HTMLElement>("[data-palette]");

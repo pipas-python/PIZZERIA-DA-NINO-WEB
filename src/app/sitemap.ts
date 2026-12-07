@@ -1,21 +1,12 @@
 import type { MetadataRoute } from "next";
-
-function getSiteUrl() {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (raw && /^https?:\/\//.test(raw)) {
-    return raw.replace(/\/+$/, "");
-  }
-  return "https://atelierculinario.studio";
-}
+import { getPublicSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = getSiteUrl();
+  const siteUrl = getPublicSiteUrl();
+  const lastModified = new Date("2026-12-06");
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date("2026-11-18"),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    { url: siteUrl, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/impressum`, lastModified, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${siteUrl}/datenschutz`, lastModified, changeFrequency: "monthly", priority: 0.4 },
   ];
 }

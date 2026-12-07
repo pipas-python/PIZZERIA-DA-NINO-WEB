@@ -415,8 +415,8 @@ export function HeroPizzaStage() {
       tl.to(
         stage,
         {
-          y: -Math.min(vh * (isShortScreen ? 0.19 : 0.16), 124),
-          scale: isShortScreen ? 0.78 : 0.88,
+          y: -Math.min(vh * (isShortScreen ? 0.22 : 0.185), 148),
+          scale: isShortScreen ? 0.7 : 0.82,
           duration: 0.22,
           ease: "power2.inOut",
         },
@@ -461,6 +461,12 @@ export function HeroPizzaStage() {
       <div className={`container ${styles.viewport}`}>
         {/* ── OPENING BEAT: Centered Da Nino Logo right in the middle of the page ── */}
         <div ref={logoHeroRef} className={styles.heroLogoCenter}>
+          <div className={styles.heroAmbientHalo} aria-hidden="true" />
+          <span className={styles.heroLocationKicker}>
+            <span className={styles.kickerLine} aria-hidden="true" />
+            <span>BERN · EIGERPLATZ · BELPSTRASSE 65</span>
+            <span className={styles.kickerLine} aria-hidden="true" />
+          </span>
           <h1 className="sr-only">{tHero.srHeading}</h1>
           <DaNinoLogo className={styles.heroLogoSvg} />
           <p className={styles.heroMetaLine}>{tHero.metaLine}</p>
@@ -625,8 +631,10 @@ export function HeroPizzaStage() {
 
         {/* ── OPENING SCROLL INDICATOR ── */}
         <div ref={scrollCueRef} className={styles.scrollCue} aria-hidden="true">
-          <span>{tHero.scrollCue}</span>
-          <span className={styles.scrollArrow}>↓</span>
+          <span className={styles.scrollCueInner}>
+            <span>{tHero.scrollCue}</span>
+            <span className={styles.scrollArrow}>↓</span>
+          </span>
         </div>
       </div>
     </section>

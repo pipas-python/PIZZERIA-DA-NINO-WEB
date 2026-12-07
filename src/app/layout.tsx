@@ -1,38 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import { DaNinoSvgSprite } from "@/components/icons/DaNinoBrandIcons";
+import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
+import { getPublicSiteUrl } from "@/lib/site-url";
 import "./fonts.css";
 import "./globals.css";
 
 function resolveMetadataBase() {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (raw && /^https?:\/\//.test(raw)) {
-    try {
-      return new URL(raw);
-    } catch {
-      // Fallback below
-    }
+  try {
+    return new URL(getPublicSiteUrl());
+  } catch {
+    return new URL("https://www.pizzeriadanino.ch");
   }
-  return new URL("https://www.pizzeriadanino.ch");
 }
 
 export const viewport: Viewport = {
   themeColor: "#E41F13",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
   title: "Pizzeria da Nino · Belpstrasse 65, 3007 Bern | Pizza & Take Away",
   description:
-    "Pizzeria da Nino am Eigerplatz (Belpstrasse 65, 3007 Bern). ★ 4,8 (1.649 Rezensionen) · Fr. 20–30 · Speisen vor Ort & Take Away. Geöffnet bis 22:30 Uhr.",
-  alternates: {
-    canonical: "/",
-  },
+    "Pizzeria da Nino am Eigerplatz (Belpstrasse 65, 3007 Bern). ★ 4,8 (1.649 Rezensionen) · Fr. 20–30 · Speisen vor Ort & Take Away. Mo–Sa 11:30–14:30 & 17:30–22:30.",
   openGraph: {
     type: "website",
     locale: "de_CH",
-    url: "https://www.pizzeriadanino.ch/",
+    url: "/",
     siteName: "Pizzeria da Nino Bern",
     title: "Pizzeria da Nino · Belpstrasse 65, 3007 Bern",
     description:
@@ -53,11 +49,12 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body>
-        <DaNinoSvgSprite />
-        <a id="skip-to-main" href="#home" className="skip-link">
-          Zum Inhalt springen
+        <a id="skip-to-main" href="#main-content" className="skipLink">
+          Zum Hauptinhalt springen
         </a>
+        <DaNinoSvgSprite />
         {children}
+        <WhatsAppFloat />
       </body>
     </html>
   );

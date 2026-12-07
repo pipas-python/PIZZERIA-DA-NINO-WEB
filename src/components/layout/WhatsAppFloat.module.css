@@ -1,0 +1,59 @@
+.whatsappBtn {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: calc(clamp(0.85rem, 2.5vw, 2rem) + env(safe-area-inset-bottom));
+  z-index: 64;
+  width: 54px;
+  height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: #e41f13;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  box-shadow: 0 14px 34px rgba(29, 29, 27, 0.28);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+    bottom 220ms var(--ease-out);
+}
+
+.whatsappBtnLifted {
+  bottom: calc(clamp(0.85rem, 2.5vw, 2rem) + env(safe-area-inset-bottom) + 62px);
+}
+
+.whatsappBtn:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: #ffffff;
+  color: #e41f13;
+  border-color: #e41f13;
+}
+
+.whatsappBtn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+@media print {
+  .whatsappBtn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .whatsappBtn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon {
+    width: 23px;
+    height: 23px;
+  }
+}

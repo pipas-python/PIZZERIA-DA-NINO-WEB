@@ -84,7 +84,7 @@ export default function OpenGraphImage() {
             }}
           >
             Pizza-Special Numero Dodici, Signature Pizza Eigerplatz, Stracciatella di Burrata,
-            Aperitivo & Pizza alla Nutella in 60 FPS.
+            Holzofen-Speisekarte, Standort am Eigerplatz & Take-Away.
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export default function OpenGraphImage() {
           <span>01 · Numero Dodici (CHF 19.00)</span>
           <span>02 · Pizza Eigerplatz (CHF 22.00)</span>
           <span>03 · Pizza alla Nutella (CHF 5.00)</span>
-          <span style={{ color: "#FFFFFF", fontWeight: 800 }}>Mo–Fr 11:30–22:30 →</span>
+          <span style={{ color: "#FFFFFF", fontWeight: 800 }}>Mo–Sa 11:30–14:30 · 17:30–22:30 →</span>
         </div>
       </div>
     ),

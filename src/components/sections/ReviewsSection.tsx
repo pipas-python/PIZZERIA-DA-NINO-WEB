@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -62,11 +63,11 @@ export function ReviewsSection() {
         {/* ── Google Maps 4.8 (1,649) Summary Block ── */}
         <div className={styles.summaryGrid}>
           <div data-rev-reveal className={styles.scoreCluster}>
-            <span className={styles.eyebrow}>{t.eyebrow}</span>
+            <h2 id="reviews-heading" className={styles.eyebrow}>{t.eyebrow}</h2>
             <div className={styles.scoreRow}>
-              <h2 id="reviews-heading" className={styles.bigScore}>
+              <div className={styles.bigScore} aria-label={`${t.ratingScore} / 5`}>
                 {t.ratingScore}
-              </h2>
+              </div>
               <div className={styles.starsMeta}>
                 <div className={styles.stars} aria-label={t.starsAria}>
                   ★★★★★
@@ -163,23 +164,13 @@ export function ReviewsSection() {
               +41 31 371 11 31
             </a>
             <span>·</span>
-            <a
-              id="footer-datenschutz-link"
-              href="https://www.pizzeriadanino.ch/datenschutz/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link id="footer-datenschutz-link" href="/datenschutz">
               {t.privacyLabel}
-            </a>
+            </Link>
             <span>·</span>
-            <a
-              id="footer-impressum-link"
-              href="https://www.pizzeriadanino.ch/impressum/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link id="footer-impressum-link" href="/impressum">
               {t.imprintLabel}
-            </a>
+            </Link>
           </div>
         </footer>
       </div>

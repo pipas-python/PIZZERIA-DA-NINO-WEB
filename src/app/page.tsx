@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { MinimalHeader } from "@/components/layout/MinimalHeader";
 import { InteractiveMenuSection } from "@/components/menu/InteractiveMenuSection";
 import { AmbientCanvasStage } from "@/components/scrolly/AmbientCanvasStage";
@@ -5,14 +6,20 @@ import { HeroPizzaStage } from "@/components/scrolly/HeroPizzaStage";
 import { ScrollOrchestrator } from "@/components/scrolly/ScrollOrchestrator";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { getPublicSiteUrl } from "@/lib/site-url";
 
-const structuredData = {
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const buildStructuredData = (siteUrl: string) => ({
   "@context": "https://schema.org",
   "@type": "Restaurant",
   name: "Pizzeria da Nino",
   description:
     "Pizzeria da Nino am Eigerplatz (Belpstrasse 65, 3007 Bern). Pizzeria · Speisen vor Ort & Abholung vor dem Laden.",
-  url: "https://www.pizzeriadanino.ch/",
+  url: `${siteUrl}/`,
+  hasMenu: `${siteUrl}/#menu`,
   telephone: "+41 31 371 11 31",
   email: "info@pizzeriadanino.ch",
   servesCuisine: ["Italian", "Pizza", "Neapolitan Pizza"],
@@ -21,6 +28,8 @@ const structuredData = {
     "@type": "AggregateRating",
     ratingValue: "4.8",
     reviewCount: "1649",
+    bestRating: "5",
+    worstRating: "1",
   },
   address: {
     "@type": "PostalAddress",
@@ -38,15 +47,22 @@ const structuredData = {
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       opens: "11:30",
+      closes: "14:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "17:30",
       closes: "22:30",
     },
   ],
   sameAs: ["https://www.instagram.com/pizzeria_danino/"],
-};
+});
 
 export default function HomePage() {
+  const structuredData = buildStructuredData(getPublicSiteUrl());
   return (
     <ScrollOrchestrator>
       <script
@@ -57,7 +73,7 @@ export default function HomePage() {
       />
       <AmbientCanvasStage />
       <MinimalHeader />
-      <main id="top" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1}>
         <HeroPizzaStage />
         <InteractiveMenuSection />
         <LocationSection />

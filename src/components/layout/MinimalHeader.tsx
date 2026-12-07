@@ -7,13 +7,6 @@ import { handleAnchorClick, useMagnetic } from "@/lib/interactions";
 import { getLenis, scrollToTarget } from "@/lib/lenis";
 import styles from "./MinimalHeader.module.css";
 
-const LOCALES: { code: Locale; label: string; name: string }[] = [
-  { code: "de", label: "DE", name: "Deutsch" },
-  { code: "it", label: "IT", name: "Italiano" },
-  { code: "fr", label: "FR", name: "Français" },
-  { code: "en", label: "EN", name: "English" },
-];
-
 const NAV_ITEMS = [
   { id: "home", key: "home" },
   { id: "menu", key: "menu" },
@@ -21,24 +14,24 @@ const NAV_ITEMS = [
   { id: "reviews", key: "reviews" },
 ] as const;
 
-export function MinimalHeader() {
-  const barFillRef = useRef<HTMLSpanElement>(null);
-  const toggleBtnRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useMagnetic<HTMLAnchorElement>(0.22);
+const LOCALES: { code: Locale; label: string; name: string }[] = [
+  { code: "de", label: "DE", name: "Deutsch (Schweiz)" },
+  { code: "it", label: "IT", name: "Italiano" },
+  { code: "fr", label: "FR", name: "Français" },
+  { code: "en", label: "EN", name: "English" },
+];
 
+export function MinimalHeader() {
   const [activeId, setActiveId] = useState<string>("home");
   const [brandVisible, setBrandVisible] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [locale, setLocale] = useLocale();
-  const dict = DICTIONARIES[locale];
+  const barFillRef = useRef<HTMLSpanElement>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useMagnetic<HTMLAnchorElement>(0.2);
 
-  useEffect(() => {
-    const skipEl = document.getElementById("skip-to-main");
-    if (skipEl) {
-      skipEl.textContent = dict.skipToMain;
-    }
-  }, [dict.skipToMain]);
+  const dict = DICTIONARIES[locale];
 
   useEffect(() => {
     let rafId = 0;
@@ -46,8 +39,11 @@ export function MinimalHeader() {
     const updateProgressAndActive = () => {
       rafId = 0;
       const scrollY = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
 
       if (barFillRef.current) {
         barFillRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
@@ -80,7 +76,7 @@ export function MinimalHeader() {
     };
 
     const onResize = () => {
-      if (window.innerWidth >= 900) {
+      if (window.innerWidth >= 960) {
         setMenuOpen(false);
       }
       onScroll();
@@ -116,6 +112,23 @@ export function MinimalHeader() {
         event.preventDefault();
         setMenuOpen(false);
         toggleBtnRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab" || !drawerRef.current) return;
+      const focusables = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        toggleBtnRef.current?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
@@ -155,6 +168,7 @@ export function MinimalHeader() {
             href="#home"
             className={`${styles.brand} ${brandVisible ? styles.brandShown : styles.brandHidden}`}
             aria-label={dict.header.brandAria}
+            aria-hidden={!brandVisible}
             tabIndex={brandVisible ? 0 : -1}
             onClick={(event) => {
               event.preventDefault();
@@ -275,6 +289,7 @@ export function MinimalHeader() {
             href="tel:+41313711131"
             tabIndex={menuOpen ? 0 : -1}
             className={styles.mobileCta}
+            onClick={() => setMenuOpen(false)}
           >
             +41 31 371 11 31
           </a>
