@@ -18,19 +18,13 @@ const buildStructuredData = (siteUrl: string) => ({
   name: "Pizzeria da Nino",
   description:
     "Pizzeria da Nino am Eigerplatz (Belpstrasse 65, 3007 Bern). Pizzeria · Speisen vor Ort & Abholung vor dem Laden.",
+  image: `${siteUrl}/opengraph-image`,
   url: `${siteUrl}/`,
   hasMenu: `${siteUrl}/#menu`,
   telephone: "+41 31 371 11 31",
   email: "info@pizzeriadanino.ch",
   servesCuisine: ["Italian", "Pizza", "Neapolitan Pizza"],
   priceRange: "CHF 20-30",
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "1649",
-    bestRating: "5",
-    worstRating: "1",
-  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "Belpstrasse 65",

@@ -55,6 +55,7 @@ function getZurichOpenState(now: Date): { open: boolean; detail: "closes" | "ope
 
 export function LocationSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const mapViewportRef = useRef<HTMLDivElement>(null);
   const [locale] = useLocale();
   const dict = DICTIONARIES[locale];
   const t = dict.locationSection;
@@ -93,6 +94,9 @@ export function LocationSection() {
     } catch {
       // ignore storage restrictions
     }
+    window.requestAnimationFrame(() => {
+      mapViewportRef.current?.focus();
+    });
   }
 
   useEffect(() => {
@@ -220,7 +224,7 @@ export function LocationSection() {
         {/* ── Right Column: Live Google Maps Satellite View + Peak Hours ── */}
         <div data-loc-reveal className={styles.visualCol}>
           <div className={styles.mapCard} data-lenis-prevent>
-            <div className={styles.mapViewport}>
+            <div ref={mapViewportRef} tabIndex={-1} className={styles.mapViewport}>
               <span className={styles.satelliteBadge}>{t.mapSatelliteBadge}</span>
 
               {mapConsented ? (

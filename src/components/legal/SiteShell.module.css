@@ -89,16 +89,24 @@
   border-radius: var(--radius-full);
   border: 1px solid rgba(29, 29, 27, 0.18);
   background: #ffffff;
-  overflow: hidden;
+  overflow: visible;
+  padding: 2px;
+  gap: 2px;
 }
 
 .langBtn {
-  min-width: 32px;
-  min-height: 34px;
+  min-width: 34px;
+  min-height: 36px;
   padding: 0 0.45rem;
+  border-radius: var(--radius-full);
   font-size: 0.7rem;
   font-weight: 700;
-  color: rgba(29, 29, 27, 0.74);
+  color: rgba(29, 29, 27, 0.78);
+}
+
+.langBtn:focus-visible {
+  position: relative;
+  z-index: 2;
 }
 
 .langBtnActive {
@@ -131,12 +139,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.35rem 0.65rem;
   font-weight: 700;
 }
 
+.footerLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.2rem;
+}
+
 .footerLinks a:hover {
-  color: #e41f13;
+  color: #c8190e;
 }
 
 @media print {
@@ -146,6 +161,9 @@
   }
 
   .commerceShell {
+    display: block;
+    min-height: auto;
+    overflow: visible;
     background: #ffffff;
   }
 
@@ -158,7 +176,7 @@
   .headerInner {
     min-height: 58px;
     gap: 0.45rem 0.6rem;
-    padding-block: 0.45rem;
+    padding-block: 0.5rem;
   }
 
   .logoSvg {
@@ -169,26 +187,22 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    justify-content: space-between;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    flex-wrap: nowrap;
-    scrollbar-width: none;
-    gap: 0.35rem;
-  }
-
-  .navGroup::-webkit-scrollbar {
-    display: none;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.4rem;
   }
 
   .navPill {
-    padding: 0.3rem 0.68rem;
+    min-height: 40px;
+    padding: 0.35rem 0.72rem;
     font-size: 0.76rem;
   }
 
   .langBtn {
-    min-width: 29px;
-    padding: 0 0.38rem;
+    min-width: 34px;
+    min-height: 40px;
+    padding: 0 0.4rem;
   }
 
   .navPill,

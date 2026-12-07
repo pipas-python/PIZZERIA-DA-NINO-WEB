@@ -117,7 +117,7 @@ export function ReviewsSection() {
         {/* ── 3 Real Local Guide Reviews (Fully Translated per Locale) ── */}
         <div className={styles.reviewsGrid}>
           {t.items.map((rev, idx) => (
-            <blockquote
+            <figure
               key={rev.author}
               id={`review-card-${idx}`}
               data-rev-reveal
@@ -130,16 +130,16 @@ export function ReviewsSection() {
                 <span className={styles.cardTime}>{rev.timeAgo}</span>
               </div>
 
-              <p className={styles.reviewQuote}>“{rev.quote}”</p>
+              <blockquote className={styles.reviewQuote}>“{rev.quote}”</blockquote>
 
-              <footer className={styles.reviewFooter}>
+              <figcaption className={styles.reviewFooter}>
                 <div>
                   <strong className={styles.reviewAuthor}>{rev.author}</strong>
                   <span className={styles.reviewMeta}>{rev.meta}</span>
                 </div>
                 <span className={styles.reviewTag}>{rev.tag}</span>
-              </footer>
-            </blockquote>
+              </figcaption>
+            </figure>
           ))}
         </div>
 

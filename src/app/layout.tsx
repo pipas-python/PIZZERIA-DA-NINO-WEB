@@ -49,7 +49,7 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body>
-        <a id="skip-to-main" href="#main-content" className="skipLink">
+        <a id="skip-to-main" href="#main-content" className="skip-link">
           Zum Hauptinhalt springen
         </a>
         <DaNinoSvgSprite />

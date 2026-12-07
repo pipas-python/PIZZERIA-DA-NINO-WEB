@@ -262,6 +262,9 @@ export function MinimalHeader() {
       <div
         id="mobile-nav-drawer"
         ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={dict.header.mobileNavAria}
         className={`${styles.mobileDrawer} ${menuOpen ? styles.mobileDrawerOpen : ""}`}
         aria-hidden={!menuOpen}
       >

@@ -11,7 +11,7 @@
 :root {
   --canvas-bg: #d81e12;
   --canvas-ink: #ffffff;
-  --canvas-ink-muted: rgba(255, 255, 255, 0.88);
+  --canvas-ink-muted: rgba(255, 255, 255, 0.96);
   --canvas-surface: rgba(255, 255, 255, 0.1);
   --canvas-surface-strong: rgba(255, 255, 255, 0.18);
   --canvas-border: rgba(255, 255, 255, 0.26);
@@ -188,5 +188,18 @@ p {
   *::before,
   *::after {
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #1d1d1b !important;
+    border-top: none !important;
+    border-bottom: none !important;
+  }
+
+  body::after {
+    display: none !important;
   }
 }

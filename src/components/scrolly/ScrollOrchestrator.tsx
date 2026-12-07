@@ -12,7 +12,7 @@ export const PALETTES = {
   red: {
     "--canvas-bg": "#d81e12",
     "--canvas-ink": "#ffffff",
-    "--canvas-ink-muted": "rgba(255, 255, 255, 0.88)",
+    "--canvas-ink-muted": "rgba(255, 255, 255, 0.96)",
     "--canvas-surface": "rgba(255, 255, 255, 0.1)",
     "--canvas-surface-strong": "rgba(255, 255, 255, 0.18)",
     "--canvas-border": "rgba(255, 255, 255, 0.26)",

@@ -315,7 +315,10 @@
 }
 
 .mapOpenArrow {
-  padding: 0.38rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
   border-radius: var(--radius-full);
   background: rgba(228, 31, 19, 0.18);
   border: 1px solid rgba(228, 31, 19, 0.36);
@@ -456,8 +459,8 @@
 }
 
 .consentAcceptBtn {
-  min-height: 40px;
-  padding: 0.55rem 1.15rem;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
   border-radius: var(--radius-full);
   background: #e41f13;
   color: #ffffff;
@@ -470,7 +473,11 @@
 }
 
 .consentPrivacyLink {
-  font-size: 0.78rem;
-  color: rgba(244, 244, 244, 0.8);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  color: rgba(244, 244, 244, 0.88);
   text-decoration: underline;
 }

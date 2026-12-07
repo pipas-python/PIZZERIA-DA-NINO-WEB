@@ -154,16 +154,18 @@
   border-radius: var(--radius-full);
   background: var(--canvas-surface);
   border: 1px solid var(--canvas-border);
-  overflow: hidden;
+  overflow: visible;
+  padding: 2px;
+  gap: 2px;
 }
 
 .langBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 33px;
-  min-height: 36px;
-  padding: 0 0.34rem;
+  min-width: 34px;
+  min-height: 40px;
+  padding: 0 0.36rem;
   border-radius: var(--radius-full);
   font-family: "Catalog", sans-serif;
   font-size: 0.68rem;
@@ -173,10 +175,15 @@
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 
+.langBtn:focus-visible {
+  position: relative;
+  z-index: 2;
+}
+
 @media (min-width: 480px) {
   .langBtn {
-    min-width: 35px;
-    min-height: 36px;
+    min-width: 36px;
+    min-height: 38px;
     padding: 0 0.42rem;
     font-size: 0.7rem;
   }
@@ -225,8 +232,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: var(--radius-full);
   background: var(--canvas-surface-strong);
   border: 1px solid var(--canvas-border);

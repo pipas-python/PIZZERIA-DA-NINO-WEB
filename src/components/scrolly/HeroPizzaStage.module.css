@@ -485,6 +485,16 @@
     justify-self: center;
   }
 
+  .captionCol {
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .priceAndAction {
+    justify-content: center;
+  }
+
   .heroAmbientHalo,
   .heroLocationKicker,
   .heroLogoSvg,

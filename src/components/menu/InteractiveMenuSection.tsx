@@ -132,7 +132,7 @@ export function InteractiveMenuSection() {
         {/* ── Fully Localized Category & Dietary Controls ── */}
         <div className={styles.controlsBar}>
           <div className={styles.categoryTabs} role="tablist" aria-label={tMenu.title}>
-            {CATEGORY_ORDER.map((catId) => {
+            {CATEGORY_ORDER.map((catId, index) => {
               const isSelected = activeCategory === catId;
               return (
                 <button
@@ -141,12 +141,30 @@ export function InteractiveMenuSection() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="menu-tabpanel"
+                  tabIndex={isSelected ? 0 : -1}
                   className={`${styles.categoryTab} ${isSelected ? styles.categoryTabActive : ""}`}
                   onClick={() => {
                     setActiveCategory(catId);
                     if (catId !== "pizze" && catId !== "antipasti_dolci") {
                       setDietaryFilter("all");
                     }
+                  }}
+                  onKeyDown={(event) => {
+                    let nextIndex = -1;
+                    if (event.key === "ArrowRight") nextIndex = (index + 1) % CATEGORY_ORDER.length;
+                    else if (event.key === "ArrowLeft")
+                      nextIndex = (index - 1 + CATEGORY_ORDER.length) % CATEGORY_ORDER.length;
+                    else if (event.key === "Home") nextIndex = 0;
+                    else if (event.key === "End") nextIndex = CATEGORY_ORDER.length - 1;
+                    if (nextIndex === -1) return;
+                    event.preventDefault();
+                    const nextCat = CATEGORY_ORDER[nextIndex];
+                    setActiveCategory(nextCat);
+                    if (nextCat !== "pizze" && nextCat !== "antipasti_dolci") {
+                      setDietaryFilter("all");
+                    }
+                    document.getElementById(`menu-tab-${nextCat}`)?.focus();
                   }}
                 >
                   {tMenu.categories[catId]}
@@ -186,6 +204,11 @@ export function InteractiveMenuSection() {
         </div>
 
         {/* ── Menu Items Grid with Architectural 10px Da Nino Red Rules ── */}
+        <div
+          id="menu-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`menu-tab-${activeCategory}`}
+        >
         {groupedSubcategories.map(([subCatId, items]) => (
           <div key={subCatId} className={styles.subCategoryBlock}>
             <h3 className={styles.subTitle}>
@@ -239,6 +262,7 @@ export function InteractiveMenuSection() {
             </div>
           </div>
         ))}
+        </div>
 
         {/* ── Official Da Nino Dietary Legend ── */}
         <div className={styles.legendBar}>

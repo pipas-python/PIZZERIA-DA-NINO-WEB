@@ -80,7 +80,7 @@
   font-family: "Catalog", sans-serif;
   font-size: clamp(1rem, 0.9rem + 0.7vw, 1.55rem);
   font-weight: 900;
-  color: #e41f13;
+  color: #c8190e;
   letter-spacing: -0.02em;
 }
 
@@ -119,7 +119,7 @@
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
-  color: #e41f13;
+  color: #c8190e;
 }
 
 /* ── Controls: Category Tabs + Dietary Chips ────────────────────────────── */
@@ -350,7 +350,7 @@
   font-family: "Catalog", sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
-  color: rgba(29, 29, 27, 0.62);
+  color: rgba(29, 29, 27, 0.74);
 }
 
 .priceValue {
@@ -371,7 +371,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding-top: 0.4rem;
-  color: #e41f13;
+  color: #c8190e;
 }
 
 .legendList {
